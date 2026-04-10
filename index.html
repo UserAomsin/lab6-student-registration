@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 6: Student Registration</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Kanit&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        body { font-family: 'Kanit', sans-serif; }
+    </style>
+</head>
+
+<body class="bg-gray-100">   
+
+    <nav class="sticky top-0 bg-white">    
+        <!-- คือการสร้าง "แถบเมนูนำทางที่จะค้างติดอยู่ด้านบนของหน้าจอเวลาเราเลื่อนเว็บลง" -->
+        <div class="flex justify-between">
+            <div>lab6-student-registration</div>
+            <div>
+                <button class="bg-blue-600 hover:bg-blue-700 text-white">ลงทะเบียน</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex justify-center mt-10">
+        
+        <div id="form-card" class="bg-white shadow-lg rounded-lg w-3/4">
+            <h2>ฟอร์มลงทะเบียน</h2>
+            
+            <form id="reg-form">
+                ชื่อ-นามสกุล:<br>
+                <input type="text" required class="w-full border rounded-lg focus:ring-2 focus:ring-blue-500"><br>
+
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <div>
+                        รหัสนักศึกษา:<br>
+                        <input type="text" required class="w-full border rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        คณะ/สาขา:<br>
+                        <input type="text" required class="w-full border rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                อีเมล:<br>
+                <input type="email" required class="w-full border rounded-lg focus:ring-2 focus:ring-blue-500"><br>
+
+                อื่นๆ:<br>
+                <input type="text" class="w-full border rounded-lg focus:ring-2 focus:ring-blue-500"><br>
+
+                <button type="submit" class="bg-blue-600 text-white w-full">ยืนยัน</button>
+            </form>
+        </div>
+
+        <div id="success-msg" class="hidden bg-white shadow-lg rounded-lg">
+            <h2>ลงทะเบียนสำเร็จแล้ว</h2>
+        </div>
+
+    </div>
+
+    <script>
+        // (สไลด์ข้อ D) ดักจับเหตุการณ์การกด Submit ของฟอร์ม
+        document.getElementById('reg-form').addEventListener('submit', function(event) {
+            
+            // (สไลด์ข้อ D) คำสั่งป้องกันการรีโหลดหน้าเว็บ
+            event.preventDefault(); 
+            
+            // (สไลด์ข้อ D) ซ่อนฟอร์ม (เติมคลาส hidden)
+            document.getElementById('form-card').classList.add('hidden'); 
+            
+            // (สไลด์ข้อ D) แสดงข้อความ "ลงทะเบียน สำเร็จ" (ลบคลาส hidden ออก)
+            document.getElementById('success-msg').classList.remove('hidden'); 
+        });
+    </script>
+
+</body>
+</html>
